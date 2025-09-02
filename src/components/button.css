@@ -1,0 +1,70 @@
+.btn {
+	--btn-bg: #1f2937;
+	--btn-fg: #ffffff;
+	--btn-border: transparent;
+	--btn-bg-hover: #111827;
+	--btn-bg-active: #0b1220;
+	--btn-ring: 0 0 0 0 rgba(59, 130, 246, 0.5);
+	appearance: none;
+	border: 1px solid var(--btn-border);
+	background: var(--btn-bg);
+	color: var(--btn-fg);
+	border-radius: 8px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	cursor: pointer;
+	transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, opacity 120ms ease, transform 34ms ease;
+	user-select: none;
+}
+
+.btn:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+.btn:active {
+	transform: translateY(1px);
+}
+
+.btn.is-disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* sizes */
+.btn--sm { height: 32px; padding: 0 12px; font-size: 12px; }
+.btn--md { height: 40px; padding: 0 16px; font-size: 14px; }
+.btn--lg { height: 48px; padding: 0 20px; font-size: 16px; }
+.btn--icon { height: 40px; width: 40px; padding: 0; }
+
+.btn__icon { display: inline-flex; align-items: center; }
+.btn__icon--left { margin-right: 0.25rem; }
+.btn__icon--right { margin-left: 0.25rem; }
+
+.btn__spinner {
+	width: 1em;
+	height: 1em;
+	border-radius: 999px;
+	border: 2px solid currentColor;
+	border-top-color: transparent;
+	animation: spin 800ms linear infinite;
+}
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* variants */
+.btn--primary { --btn-bg: #111827; --btn-bg-hover: #0b1220; --btn-fg: #ffffff; }
+.btn--secondary { --btn-bg: #374151; --btn-bg-hover: #2b3440; --btn-fg: #ffffff; }
+.btn--outline { --btn-bg: transparent; --btn-fg: #111827; --btn-border: #c7d2fe; }
+.btn--ghost { --btn-bg: transparent; --btn-fg: #111827; }
+.btn--link { --btn-bg: transparent; --btn-fg: #2563eb; border-color: transparent; padding-left: 0; padding-right: 0; }
+
+.btn--primary:hover { background-color: var(--btn-bg-hover); }
+.btn--secondary:hover { background-color: var(--btn-bg-hover); }
+.btn--outline:hover { background-color: rgba(37, 99, 235, 0.08); }
+.btn--ghost:hover { background-color: rgba(17, 24, 39, 0.06); }
+.btn--link:hover { text-decoration: underline; }
